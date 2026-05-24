@@ -1,20 +1,21 @@
 version: "1.0"
 
 services:
-	app:
-		build:./docker
-		image: optim990/lifecsv
-		ports:
-			- "8080:80"
-		volumes:
-			# Mount source-code for development
-			- ./:/var/www
-		db:
-		  image:mysql:8
-		  ports:
-		    - "3307:3306"
-		  environment:
-			MYSQL_ROOT_PASSWORD: root
-			MYSQL_DATABASE: php_mvc
-			MYSQL_USER: php_mvc 
-			MYSQL_PASSWORD: php_mvc
+app:
+ build: ./docker
+ image: optim990/lifecsv
+ ports:
+ - "8080:80"
+ volumes:
+ # Mount source-code for development
+ - ./:/var/www
+ 
+db:
+ image: mysql:8
+ ports:
+ - "3307:3306"
+ environment:
+  MYSQL_ROOT_PASSWORD: root
+  MYSQL_DATABASE: php_mvc
+  MYSQL_USER: php_mvc 
+  MYSQL_PASSWORD: php_mvc
